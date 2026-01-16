@@ -3,134 +3,314 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Margin Calculator</title>
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>Premium Estimate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+            --text-color: #2d3748;
+        }
+
         body {
-            font-family: 'Kanit', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Prompt', sans-serif;
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite; /* พื้นหลังขยับได้ */
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             margin: 0;
+            padding: 20px;
         }
-        .card {
-            background: white;
-            padding: 2rem;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            width: 90%;
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px 30px;
+            width: 100%;
             max-width: 400px;
-        }
-        h2 {
+            box-shadow: var(--shadow);
             text-align: center;
-            color: #333;
-            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
         }
-        .input-group {
-            margin-bottom: 1.2rem;
+
+        /* ตกแต่งวงกลมพื้นหลังจางๆ */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 100px;
+            height: 100px;
+            background: rgba(118, 75, 162, 0.1);
+            border-radius: 50%;
+            z-index: -1;
         }
-        label {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: #666;
+
+        h1 {
+            color: #4a5568;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            margin-top: 0;
+        }
+
+        p.subtitle {
+            color: #718096;
             font-size: 0.9rem;
+            margin-bottom: 30px;
         }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            font-size: 0.9rem;
+            color: #4a5568;
+            margin-left: 10px;
+            margin-bottom: 5px;
+            display: block;
+            font-weight: 500;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+            transition: color 0.3s;
+        }
+
         input {
             width: 100%;
-            padding: 12px;
-            border: 2px solid #eee;
-            border-radius: 10px;
-            font-size: 1rem;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
             box-sizing: border-box;
-            transition: border-color 0.3s;
+            font-family: 'Prompt', sans-serif;
+            color: #2d3748;
         }
+
         input:focus {
-            border-color: #764ba2;
             outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 4px rgba(118, 75, 162, 0.1);
         }
+
+        input:focus + i {
+            color: #764ba2;
+        }
+
         button {
             width: 100%;
-            padding: 15px;
-            background: #764ba2;
+            padding: 16px;
+            background: var(--primary-gradient);
             color: white;
             border: none;
-            border-radius: 10px;
+            border-radius: 15px;
             font-size: 1.1rem;
             font-weight: 600;
             cursor: pointer;
-            transition: transform 0.2s, background 0.3s;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(118, 75, 162, 0.3);
+            margin-top: 10px;
         }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(118, 75, 162, 0.4);
+        }
+
         button:active {
             transform: scale(0.98);
         }
-        .result-container {
-            margin-top: 1.5rem;
-            padding: 1rem;
-            border-radius: 10px;
-            background: #f8f9fa;
-            display: none;
-            text-align: center;
+
+    .result-card {
+            margin-top: 30px;
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            display: none; 
+            animation: slideUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #edf2f7;
+            
+            /* เพิ่ม 3 บรรทัดนี้เพื่อให้เนื้อหาข้างในทั้งหมดอยู่กึ่งกลาง */
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+            justify-content: center;
         }
-        .result-val {
-            font-size: 1.5rem;
+
+        .copy-btn {
+            background: transparent;
+            border: 1px solid #cbd5e0;
+            padding: 8px 20px; /* เพิ่มความกว้างซ้ายขวาให้ดูสมดุล */
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #718096;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center; /* ให้ icon กับตัวหนังสืออยู่กลางปุ่ม */
+            gap: 8px;
+            margin: 0 auto; /* สั่งให้ตัวปุ่มเองอยู่กึ่งกลางกล่อง */
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-text {
+            font-size: 1.2rem;
             font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 10px;
+            word-break: break-word;
+        }
+
+        .status-positive { color: #38a169; } /* สีเขียว */
+        .status-negative { color: #e53e3e; } /* สีแดง */
+
+        .copy-btn {
+            background: transparent;
+            border: 1px solid #cbd5e0;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #718096;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .copy-btn:hover {
+            border-color: #764ba2;
             color: #764ba2;
+            background: #f7fafc;
         }
-        .formula-note {
-            font-size: 0.8rem;
-            color: #999;
-            margin-top: 10px;
-        }
+
     </style>
 </head>
 <body>
 
-<div class="card">
-    <h2>คำนวณ Margin</h2>
-    
+<div class="container">
+    <h1>Estimate</h1>
+    <p class="subtitle">คำนวณงบประมาณและผลกำไร</p>
+
     <div class="input-group">
-        <label>เงินเบิก (บาท)</label>
-        <input type="number" id="money" placeholder="0.00">
+        <label>ค่าติดตั้ง (Project Cost)</label>
+        <div class="input-wrapper">
+            <input type="number" id="cost" placeholder="ระบุจำนวนเงิน" onkeypress="handleEnter(event)">
+            <i class="fa-solid fa-tags"></i>
+        </div>
     </div>
 
     <div class="input-group">
-        <label>ค่าติดตั้ง (บาท)</label>
-        <input type="number" id="cost" placeholder="0.00">
+        <label>เงินเบิก (Withdrawal)</label>
+        <div class="input-wrapper">
+            <input type="number" id="money" placeholder="ระบุจำนวนเงิน" onkeypress="handleEnter(event)">
+            <i class="fa-solid fa-wallet"></i>
+        </div>
     </div>
 
-    <button onclick="calculate()">คำนวณทันที</button>
+    <button onclick="calculate()">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> คำนวณผลลัพธ์
+    </button>
 
-    <div id="resultBox" class="result-container">
-        <div style="color: #666; margin-bottom: 5px;">มาจิ้นที่ได้</div>
-        <div id="marginResult" class="result-val">0%</div>
-        <div class="formula-note">สูตร: 100 - ((เงินเบิก × 100) / ค่าติดตั้ง)</div>
+  <div id="resultCard" class="result-card" style="display: none;">
+        <div id="resultDisplay" class="result-text" style="margin-bottom: 15px;">...</div>
+        
+        <button class="copy-btn" onclick="copyResult(this)">
+            <i class="fa-solid fa-copy"></i> คัดลอก
+        </button>
     </div>
 </div>
 
 <script>
-function calculate() {
-    const money = parseFloat(document.getElementById('money').value);
-    const cost = parseFloat(document.getElementById('cost').value);
-    const resultBox = document.getElementById('resultBox');
-    const marginText = document.getElementById('marginResult');
+    function calculate() {
+        const cost = parseFloat(document.getElementById('cost').value);
+        const money = parseFloat(document.getElementById('money').value);
+        const resultCard = document.getElementById('resultCard');
+        const resultDisplay = document.getElementById('resultDisplay');
 
-    if (money >= 0 && cost > 0) {
-        // คำนวณตามสูตรใหม่ที่คุณต้องการ
-        const A = (money * 100) / cost;
-        const margin = 100 - A;
+        if (cost > 0 && !isNaN(money)) {
+            // คำนวณ
+            const estimate = cost - money;
+            const A = (money * 100) / cost;
+            const percent = 100 - A;
 
-        marginText.innerHTML = margin.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + "%";
-        
-        // เปลี่ยนสีถ้าติดลบ
-        marginText.style.color = margin < 0 ? "#e74c3c" : "#27ae60";
-        
-        resultBox.style.display = 'block';
-    } else {
-        alert("กรุณากรอกข้อมูลให้ครบถ้วน และค่าติดตั้งต้องมากกว่า 0");
+            // จัดฟอร์แมตตัวเลข (มีลูกน้ำ)
+            const estStr = estimate.toLocaleString('en-US', {minimumFractionDigits: 0, maximumFractionDigits: 2});
+            const perStr = percent.toLocaleString('en-US', {minimumFractionDigits: 0, maximumFractionDigits: 2});
+
+            // สร้างข้อความ output
+            const outputText = `(Estimate ${estStr} = ${perStr}%)`;
+            resultDisplay.innerText = outputText;
+
+            // เปลี่ยนสีตามผลลัพธ์
+            resultDisplay.classList.remove('status-positive', 'status-negative');
+            if(estimate < 0) {
+                resultDisplay.classList.add('status-negative');
+            } else {
+                resultDisplay.classList.add('status-positive');
+            }
+
+            // แสดงผล
+            resultCard.style.display = 'block';
+        } else {
+            alert("กรุณากรอกข้อมูลให้ครบถ้วน");
+        }
     }
-}
+
+    function copyResult(btn) {
+        const text = document.getElementById('resultDisplay').innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> เรียบร้อย';
+            btn.style.color = '#38a169';
+            btn.style.borderColor = '#38a169';
+            
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+                btn.style.color = '';
+                btn.style.borderColor = '';
+            }, 1500);
+        });
+    }
+
+    function handleEnter(e) {
+        if(e.key === 'Enter') calculate();
+    }
 </script>
 
 </body>
